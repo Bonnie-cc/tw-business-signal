@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣景氣燈號</title>
+<meta name="description" content="用國發會公開數據整理的台灣景氣儀表板：景氣對策信號、九項構成項目、領先／同時／落後指標與 PMI、NMI。">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f0ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia("(prefers-reduced-motion:reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("anim")</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="shell">
+<div class="drift" aria-hidden="true"></div>
+<header class="top">
+  <h1>台灣景氣燈號</h1>
+  <p>用國發會的公開數據，看懂台灣景氣現在是熱是冷、接下來往哪走。</p>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+      <div><p id="month"></p><div class="ttl"><h2 id="headline"></h2><button type="button" class="help" data-help="signal" aria-expanded="false" aria-label="說明：景氣對策信號是什麼">?</button></div></div>
+      <dl class="stats card" id="stats"></dl>
+    </div>
+    <ol class="lights" id="lights"></ol>
+    <div class="card year"><h3>近 13 個月</h3><ol id="year"></ol></div>
+  </section>
+
+  <section id="trend" class="card panel" aria-labelledby="t1">
+    <div class="head">
+      <h2 id="t1">分數走勢</h2>
+      <div class="seg" role="group" aria-label="期間">
+        <button type="button" data-n="13">近 1 年</button><button type="button" data-n="61">近 5 年</button><button type="button" data-n="0">全部</button>
+      </div>
+    </div>
+    <div class="chart" id="chart" tabindex="0" role="img"></div>
+    <p class="hint" id="range"></p>
+    <details><summary>用表格檢視</summary><div class="scroll"><table><thead><tr><th>年月</th><th>分數</th><th>燈號</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+  </section>
+
+  <section id="parts" class="card" aria-labelledby="t2">
+    <div class="panes" id="panes" aria-hidden="true"></div>
+    <div class="list"><div class="head"><h2 id="t2">九項構成項目</h2><p id="partnote"></p></div>
+    <ul class="parts" id="partlist"></ul>
+    <p class="hint">每項依燈號計 1 到 5 分，九項加總就是綜合分數。玻璃片由左到右對應這九項，越高代表分數越高。</p></div>
+  </section>
+
+  <section id="others" aria-labelledby="t3">
+    <div class="ttl"><h2 id="t3">其他五個指標</h2><button type="button" class="help" data-help="three" aria-expanded="false" aria-label="說明：領先、同時、落後指標的差別">?</button></div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<footer>
+  <p>資料來源：國家發展委員會「<a href="https://index.ndc.gov.tw/n/zh_tw">景氣指標查詢系統</a>」、政府資料開放平臺「<a href="https://data.gov.tw/dataset/6099">景氣指標及燈號</a>」與「<a href="https://data.gov.tw/dataset/6100">臺灣採購經理人指數</a>」。<span id="updated"></span>歷史數據每月可能回溯修正。</p>
+  <p>這是個人製作的網站，不是國發會官方網站。</p>
+</footer>
+</div>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
