@@ -1,0 +1,40 @@
+name: 更新數據並發布網站
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 10 * * *"   # 每天台灣時間 18:17
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 抓最新數據
+        if: github.event_name != 'push'
+        run: python3 scripts/update_data.py
+      - name: 有變動才存檔
+        if: github.event_name != 'push'
+        run: |
+          git diff --quiet -- data/data.js && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新景氣數據" -- data/data.js
+          git push
+      - name: 整理網站檔案
+        run: mkdir -p _site/data && cp -r index.html styles.css app.js icons _site/ && cp data/data.js _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
